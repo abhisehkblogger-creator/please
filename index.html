@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>One Important Question ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(circle at top left, #ffd6e0, transparent 40%),
+        radial-gradient(circle at bottom right, #ffc0cb, transparent 40%),
+        linear-gradient(135deg, #ffe4ec, #fff5f7);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    color: rgba(255, 70, 110, 0.25);
+    font-size: 25px;
+    animation: floatHeart 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+}
+
+/* Pages */
+
+.page {
+    display: none;
+
+    background: rgba(255,255,255,0.94);
+
+    border-radius: 30px;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px rgba(150,50,80,0.20);
+
+    animation: pageIn 0.6s ease;
+
+    backdrop-filter: blur(10px);
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Heading */
+
+h1 {
+    font-size: clamp(25px, 5vw, 42px);
+    color: #292929;
+
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #ff3f6c;
+    margin: 15px 0;
+}
+
+p {
+    color: #666;
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+/* Images */
+
+.photo {
+    width: 100%;
+    max-height: 430px;
+
+    object-fit: contain;
+
+    border-radius: 20px;
+
+    margin: 10px 0 25px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Buttons */
+
+button {
+    border: none;
+
+    padding: 15px 30px;
+
+    border-radius: 50px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        width 0.3s ease;
+}
+
+.next {
+    background: #222;
+    color: white;
+}
+
+.next:hover {
+    transform: scale(1.07);
+}
+
+/* Final buttons */
+
+.buttons {
+    margin-top: 30px;
+
+    min-height: 180px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    position: relative;
+}
+
+#yesBtn {
+    background: #22c55e;
+    color: white;
+
+    font-size: 20px;
+
+    padding: 16px 35px;
+
+    z-index: 2;
+
+    box-shadow:
+        0 8px 20px rgba(34,197,94,0.3);
+}
+
+#noBtn {
+    background: #333;
+    color: white;
+
+    padding: 14px 28px;
+
+    z-index: 1;
+}
+
+#yesBtn:hover {
+    transform: scale(1.08);
+}
+
+#noBtn:hover {
+    transform: scale(0.95);
+}
+
+/* Success */
+
+.success h1 {
+    color: #ff3f6c;
+
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.whatsapp {
+    margin-top: 25px;
+
+    background: #25D366;
+
+    color: white;
+
+    padding: 17px 30px;
+
+    box-shadow:
+        0 8px 25px rgba(37,211,102,0.3);
+}
+
+.whatsapp:hover {
+    transform: scale(1.07);
+}
+
+/* Progress */
+
+.progress {
+    margin-bottom: 20px;
+
+    font-size: 14px;
+
+    color: #999;
+}
+
+/* Mobile */
+
+@media(max-width:600px) {
+
+    .container {
+        padding: 12px;
+    }
+
+    .page {
+        padding: 25px 15px;
+
+        border-radius: 25px;
+    }
+
+    .photo {
+        max-height: 400px;
+    }
+
+    .buttons {
+        gap: 12px;
+    }
+
+    #yesBtn {
+        font-size: 18px;
+        padding: 14px 25px;
+    }
+
+    #noBtn {
+        font-size: 15px;
+        padding: 12px 20px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- Floating hearts -->
+
+<div class="heart" style="left:5%;animation-delay:0s;">❤️</div>
+<div class="heart" style="left:20%;animation-delay:2s;">💕</div>
+<div class="heart" style="left:40%;animation-delay:4s;">❤️</div>
+<div class="heart" style="left:65%;animation-delay:1s;">💗</div>
+<div class="heart" style="left:85%;animation-delay:3s;">💕</div>
+
+
+<div class="container">
+
+
+<!-- ================= PAGE 1 ================= -->
+
+<section class="page active">
+
+    <div class="progress">
+        1 / 5
+    </div>
+
+    <h1>
+        I have something very important to ask you... 👀
+    </h1>
+
+    <!-- CHANGE IMAGE HERE -->
+    <img
+        src="images/image1.jpg"
+        class="photo"
+        alt="Question image"
+    >
+
+    <button
+        class="next"
+        onclick="nextPage()"
+    >
+        Continue →
+    </button>
+
+</section>
+
+
+
+<!-- ================= PAGE 2 ================= -->
+
+<section class="page">
+
+    <div class="progress">
+        2 / 5
+    </div>
+
+    <h1>
+        Okay... hear me out 😭
+    </h1>
+
+    <!-- CHANGE IMAGE HERE -->
+    <img
+        src="images/image2.jpg"
+        class="photo"
+        alt="Second image"
+    >
+
+    <button
+        class="next"
+        onclick="nextPage()"
+    >
+        Okay okay →
+    </button>
+
+</section>
+
+
+
+<!-- ================= PAGE 3 ================= -->
+
+<section class="page">
+
+    <div class="progress">
+        3 / 5
+    </div>
+
+    <h1>
+        I was thinking about something...
+    </h1>
+
+    <!-- CHANGE IMAGE HERE -->
+    <img
+        src="images/image3.jpg"
+        class="photo"
+        alt="Third image"
+    >
+
+    <button
+        class="next"
+        onclick="nextPage()"
+    >
+        What? 👀
+    </button>
+
+</section>
+
+
+
+<!-- ================= PAGE 4 ================= -->
+
+<section class="page">
+
+    <div class="progress">
+        4 / 5
+    </div>
+
+    <h1>
+        Maybe we should...as a boss and a manger
+    </h1>
+
+    <!-- CHANGE IMAGE HERE -->
+    <img
+        src="images/image4.jpg"
+        class="photo"
+        alt="Fourth image"
+    >
+
+    <button
+        class="next"
+        onclick="nextPage()"
+    >
+        Tell me 😭
+    </button>
+
+</section>
+
+
+
+<!-- ================= FINAL QUESTION ================= -->
+
+<section class="page final">
+
+    <div class="progress">
+        5 / 5
+    </div>
+
+    <h1>
+        Will you go on a date with me as a boss and a manager ? ❤️
+    </h1>
+
+    <!-- CHANGE IMAGE HERE -->
+    <img
+        src="images/image5.jpg"
+        class="photo"
+        alt="Date question"
+    >
+
+    <h2>
+        8 September 🎂
+    </h2>
+
+    <p id="message">
+        It's my birthday... so technically you have to 😭 please boss dont say no
+    </p>
+
+
+    <div class="buttons">
+
+        <button
+            id="yesBtn"
+            onclick="sayYes()"
+        >
+            YES ❤️
+        </button>
+
+        <button
+            id="noBtn"
+            onclick="sayNo()"
+        >
+            NO 😭
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= SUCCESS PAGE ================= -->
+
+<section class="page success">
+
+    <h1>
+        DATE CONFIRMED ❤️🎉
+    </h1>
+
+    <h2>
+        8 September 🎂
+    </h2>
+
+    <p>
+        Okay, it's officially a date 😌
+    </p>
+
+    <p>
+        See you on my birthday ❤️
+    </p>
+
+    <p>
+        You just made my birthday better already.
+    </p>
+
+
+
+
+</section>
+
+
+</div>
+
+
+
+<script>
+
+/* ==========================================
+   PAGE SYSTEM
+========================================== */
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+
+
+function nextPage() {
+
+    pages[currentPage].classList.remove("active");
+
+    currentPage++;
+
+    pages[currentPage].classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+
+/* ==========================================
+   NO BUTTON LOGIC
+========================================== */
+
+let noClicks = 0;
+
+let yesScale = 1;
+
+
+const messages = [
+
+    "Are you sure? 🥺",
+
+    "Think again 😭",
+
+    "Wrong button perhaps? 👀",
+
+    "The YES button is looking kinda nice...",
+
+    "Come onnn 😭❤️",
+
+    "Okay you're making this difficult 😂",
+
+    "I believe in you. Press YES ❤️",
+
+    "THE YES BUTTON IS RIGHT THERE 😭❤️"
+
+];
+
+
+function sayNo() {
+
+    noClicks++;
+
+    /* YES gets bigger */
+
+    yesScale += 0.30;
+
+    const yesButton =
+        document.getElementById("yesBtn");
+
+    yesButton.style.transform =
+        `scale(${yesScale})`;
+
+
+    /* NO gets smaller */
+
+    const noButton =
+        document.getElementById("noBtn");
+
+    let noScale =
+        Math.max(
+            0.15,
+            1 - (noClicks * 0.13)
+        );
+
+    noButton.style.transform =
+        `scale(${noScale})`;
+
+
+    /* Change message */
+
+    const message =
+        document.getElementById("message");
+
+    message.innerText =
+        messages[
+            Math.min(
+                noClicks - 1,
+                messages.length - 1
+            )
+        ];
+
+
+    /* After many NO clicks */
+
+    if(noClicks >= 7) {
+
+        noButton.innerText =
+            "no 😭";
+
+    }
+
+}
+
+
+
+/* ==========================================
+   YES BUTTON
+========================================== */
+
+function sayYes() {
+
+    pages[currentPage].classList.remove("active");
+
+    currentPage++;
+
+    pages[currentPage].classList.add("active");
+
+    createCelebration();
+
+    // Automatically open WhatsApp after she presses YES
+    setTimeout(() => {
+
+        const phone = "8826841373";
+
+        const message =
+            "YESSS ❤️ It's a date! See you on 8 September 🎂🥰";
+
+        const whatsappURL =
+            "https://wa.me/" +
+            phone +
+            "?text=" +
+            encodeURIComponent(message);
+
+        window.location.href = whatsappURL;
+
+    }, 1500);
+
+}
+
+
+
+/* ==========================================
+   WHATSAPP
+========================================== */
+
+
+
+
+
+/* ==========================================
+   CONFETTI / HEART CELEBRATION
+========================================== */
+
+function createCelebration() {
+
+    for(let i = 0; i < 35; i++) {
+
+        const heart =
+            document.createElement("div");
+
+        heart.innerHTML =
+            ["❤️","💕","💗","💖","✨","🎉"]
+            [Math.floor(Math.random() * 6)];
+
+
+        heart.style.position =
+            "fixed";
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+        heart.style.top =
+            Math.random() * 100 + "%";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 30) + "px";
+
+        heart.style.pointerEvents =
+            "none";
+
+        heart.style.zIndex =
+            "999";
+
+
+        document.body.appendChild(heart);
+
+
+        heart.animate(
+
+            [
+                {
+                    transform:
+                        "translateY(0) scale(0)",
+                    opacity: 0
+                },
+
+                {
+                    transform:
+                        "translateY(-100px) scale(1)",
+                    opacity: 1
+                },
+
+                {
+                    transform:
+                        "translateY(-400px) scale(0.5)",
+                    opacity: 0
+                }
+            ],
+
+            {
+                duration:
+                    2000 + Math.random() * 2000,
+
+                easing:
+                    "ease-out"
+            }
+
+        ).onfinish = () => {
+
+            heart.remove();
+
+        };
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
